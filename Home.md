@@ -1,6 +1,5 @@
-```md
 <p align="center">
-  <img src="src/assets/UI/click.svg" width="96" alt="PawClicker icon">
+  <img src="https://raw.githubusercontent.com/pawfix/PawClicker/refs/heads/main/src/assets/UI/click.svg" height="500" alt="PawClicker icon">
 </p>
 
 # PawClicker
@@ -34,28 +33,25 @@ The project focuses on modular game logic, IPC-based state management, and a cus
 
 ## Project Structure
 
-```
+src/<br>
+├── main/<br>
+│ ├── main.js # App lifecycle, windows, state persistence<br>
+│ └── btn.js # Window control utilities<br>
+│<br>
+├── assets/<br>
+│ ├── clicker.js # Core clicker logic<br>
+│ ├── shop.js # Shop logic and pricing<br>
+│ ├── achivements.js # Stat progression and achievements<br>
+│ ├── stats.js # Stats window rendering<br>
+│<br>
+├── renderer/<br>
+│ └── ui.js # UI state handling and keyboard input<br>
+│<br>
+├── assets/UI/<br>
+│ └── click.svg # Application icon<br>
+│<br>
+└── preload.js<br>
 
-src/
-├── main/
-│   ├── main.js        # App lifecycle, windows, state persistence
-│   └── btn.js         # Window control utilities
-│
-├── assets/
-│   ├── clicker.js     # Core clicker logic
-│   ├── shop.js        # Shop logic and pricing
-│   ├── achivements.js # Stat progression and achievements
-│   ├── stats.js       # Stats window rendering
-│
-├── renderer/
-│   └── ui.js          # UI state handling and keyboard input
-│
-├── assets/UI/
-│   └── click.svg      # Application icon
-│
-└── preload.js
-
-```
 
 ---
 
@@ -79,7 +75,8 @@ src/
 - Renderer processes never write to disk directly
 - Save data is stored in a JSON file
 
-**Data flow**
+### Data Flow
+
 1. Renderer requests data via IPC
 2. Main process validates and updates state
 3. Main process writes changes to disk
@@ -94,11 +91,13 @@ This keeps state authoritative and prevents renderer-side corruption.
 - Clicking triggers the main game loop (`executeClick()`)
 
 ### Keyboard
+
 - `Space`  
   Executes a click action
+
 - `Tab`  
   Toggles the right-side UI panel  
-  (fires once per key press, not while held)
+  Fires once per key press (not while held)
 
 ---
 
@@ -115,11 +114,8 @@ This keeps state authoritative and prevents renderer-side corruption.
 
 Function-level documentation is available in:
 
-```
+[FUNCTIONS.md](https://github.com/pawfix/PawClicker/wiki/Functions)
 
-FUNCTIONS.md
-
-```
 
 It includes:
 - All callable functions
@@ -132,18 +128,14 @@ It includes:
 ## Development
 
 ### Install dependencies
-```
 
 npm install
 
-```
 
 ### Run the application
-```
 
 npm start
 
-```
 
 ---
 
@@ -158,4 +150,3 @@ npm start
 ## License
 
 Provided as-is for educational and experimental purposes.
-```
